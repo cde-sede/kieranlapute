@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>~*~ We Own Arbi Kieran Green ~*~</title>
+<style>
+  @keyframes rainbow {
+    0%   { color: #ff0000; }
+    16%  { color: #ff9900; }
+    33%  { color: #ffff00; }
+    50%  { color: #33ff00; }
+    66%  { color: #0099ff; }
+    83%  { color: #6633ff; }
+    100% { color: #ff00cc; }
+  }
+  @keyframes bgpulse {
+    0%   { background-position: 0 0; }
+    100% { background-position: 400px 400px; }
+  }
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+  @keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50%     { transform: translateY(-25px); }
+  }
+  @keyframes blinker {
+    50% { opacity: 0; }
+  }
+  @keyframes wobble {
+    0%,100% { transform: rotate(-4deg); }
+    50%     { transform: rotate(4deg); }
+  }
+  @keyframes shine {
+    0%   { text-shadow: 0 0 4px #fff, 0 0 8px #ff0; }
+    50%  { text-shadow: 0 0 12px #fff, 0 0 24px #0ff, 0 0 32px #f0f; }
+    100% { text-shadow: 0 0 4px #fff, 0 0 8px #ff0; }
+  }
+  @keyframes flame {
+    0%,100% { transform: scaleY(1); }
+    50%     { transform: scaleY(1.3); }
+  }
+  @keyframes disco {
+    0%   { background: rgba(255,0,0,0.12); }
+    25%  { background: rgba(0,255,0,0.12); }
+    50%  { background: rgba(0,0,255,0.12); }
+    75%  { background: rgba(255,0,255,0.12); }
+    100% { background: rgba(255,255,0,0.12); }
+  }
+  @keyframes borderflash {
+    0%   { border-color: #ff0000; }
+    25%  { border-color: #00ff00; }
+    50%  { border-color: #00ffff; }
+    75%  { border-color: #ff00ff; }
+    100% { border-color: #ffff00; }
+  }
+  @keyframes laserfire {
+    /* starts INVISIBLE, holds until delay elapses, then fires */
+    0%   { opacity: 0; transform: scaleY(0); }
+    100% { opacity: 1; transform: scaleY(1); }
+  }
+  @keyframes lasersweep {
+    0%   { transform: translateX(-10vw) rotate(8deg); }
+    100% { transform: translateX(110vw) rotate(8deg); }
+  }
+  @keyframes drift {
+    0%   { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(-115vh) rotate(360deg); }
+  }
+  @keyframes titlepop {
+    0%,100% { transform: scale(1) rotate(-2deg); }
+    50%     { transform: scale(1.08) rotate(2deg); }
+  }
+  @keyframes cornerspin {
+    from { transform: rotate(0deg) scale(1); }
+    50%  { transform: rotate(180deg) scale(1.4); }
+    to   { transform: rotate(360deg) scale(1); }
+  }
+  @keyframes eqbar {
+    0%,100% { height: 20%; }
+    50%     { height: 100%; }
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: "Comic Sans MS", "Comic Sans", cursive, sans-serif;
+    background: #000 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><g fill='white'><circle cx='20' cy='30' r='1.5'/><circle cx='120' cy='90' r='1'/><circle cx='200' cy='40' r='2'/><circle cx='300' cy='120' r='1.2'/><circle cx='350' cy='250' r='1.8'/><circle cx='80' cy='300' r='1'/><circle cx='260' cy='330' r='1.5'/><circle cx='160' cy='220' r='1'/><circle cx='40' cy='180' r='1.3'/><circle cx='380' cy='60' r='1'/></g></svg>");
+    animation: bgpulse 20s linear infinite;
+    color: #fff;
+    text-align: center;
+    overflow: hidden;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+  }
+
+  body {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    border: 8px solid #ff0000;
+    box-sizing: border-box;
+    animation: bgpulse 20s linear infinite, borderflash 0.6s steps(1) infinite;
+  }
+
+  /* disco strobe overlay */
+  #disco {
+    position: fixed; inset: 0; z-index: 1;
+    pointer-events: none;
+    mix-blend-mode: screen;
+    animation: disco 0.7s steps(1) infinite;
+  }
+
+  /* laser beams — 2s delay before firing, then continuous sweep */
+  .laser {
+    position: fixed; top: -20vh; z-index: 2;
+    width: 6px; height: 140vh;
+    pointer-events: none;
+    transform-origin: top center;
+    opacity: 0;
+    animation:
+      laserfire 0.25s ease-out 2s forwards,
+      lasersweep 3s linear 2s infinite;
+  }
+  .laser.red   { background: linear-gradient(#ff0000,transparent); box-shadow:0 0 18px 5px #ff0000; }
+  .laser.green { background: linear-gradient(#00ff66,transparent); box-shadow:0 0 18px 5px #00ff66; animation-delay: 2s, 2.5s; }
+  .laser.blue  { background: linear-gradient(#00aaff,transparent); box-shadow:0 0 18px 5px #00aaff; animation-delay: 2s, 3s; }
+  .laser.pink  { background: linear-gradient(#ff00cc,transparent); box-shadow:0 0 18px 5px #ff00cc; animation-delay: 2s, 3.5s; }
+
+  /* drifting background emojis */
+  .drifter { position: fixed; bottom: -60px; z-index: 1; pointer-events:none; font-size: 28px; animation: drift linear infinite; }
+
+  /* corner spinners */
+  .corner { position: fixed; z-index: 5; font-size: 42px; pointer-events:none; animation: cornerspin 2s linear infinite; }
+  .corner.tl { top: 12px; left: 12px; }
+  .corner.tr { top: 12px; right: 12px; }
+  .corner.bl { bottom: 12px; left: 12px; }
+  .corner.br { bottom: 12px; right: 12px; }
+
+  /* fake music widget */
+  #musicbox {
+    position: fixed; bottom: 14px; left: 14px; z-index: 6;
+    background: #111; border: 3px outset #666; border-radius: 8px;
+    padding: 6px 10px; font-size: 12px; color: #0f0;
+    font-family: "Courier New", monospace; text-align: left;
+    box-shadow: 0 0 12px #0f0;
+  }
+  #musicbox .eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 16px; vertical-align: middle; margin-left: 6px; }
+  #musicbox .eq span { width: 3px; background: #0f0; animation: eqbar 0.5s ease-in-out infinite; }
+  #musicbox .eq span:nth-child(2){ animation-delay:.1s }
+  #musicbox .eq span:nth-child(3){ animation-delay:.2s }
+  #musicbox .eq span:nth-child(4){ animation-delay:.3s }
+  #musicbox .eq span:nth-child(5){ animation-delay:.15s }
+
+  /* keep real content above overlays */
+  .marquee, .stage, footer { position: relative; z-index: 7; }
+
+  .marquee {
+    background: linear-gradient(90deg,#ff00cc,#3333ff,#00ffcc,#ffff00,#ff00cc);
+    background-size: 400% 100%;
+    animation: bgpulse 6s linear infinite;
+    color: #000;
+    font-weight: bold;
+    padding: 3px 0;
+    font-size: 16px;
+    border-top: 2px ridge #ffd700;
+    border-bottom: 2px ridge #ffd700;
+    flex: 0 0 auto;
+  }
+
+  h1 {
+    font-size: 44px;
+    margin: 8px 10px 0;
+    font-style: italic;
+    letter-spacing: 2px;
+    animation: rainbow 2s linear infinite, titlepop 1.4s ease-in-out infinite;
+    text-shadow:
+      2px 2px 0 #b000b0, 4px 4px 0 #8000a0,
+      6px 6px 0 #500080, 8px 8px 0 #300060,
+      10px 10px 12px rgba(0,0,0,0.8),
+      0 0 20px #fff;
+  }
+
+  .subtitle {
+    font-size: 18px;
+    animation: shine 1.5s infinite;
+    margin: 4px;
+  }
+
+  .blink { animation: blinker 1s step-start infinite; color: #ff0; font-weight: bold; font-size: 14px; }
+
+  .stage {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 0;
+    padding: 4px 0;
+  }
+
+  .container {
+    max-width: 720px;
+    margin: 4px auto;
+    padding: 10px 20px;
+    background: rgba(0,0,40,0.6);
+    border: 5px groove #ff00cc;
+    border-radius: 12px;
+    box-shadow: 0 0 30px #00ffee inset, 0 0 30px #ff00cc;
+  }
+  .container h2 { margin: 4px 0; font-size: 22px; }
+  .container p { margin: 4px 0; }
+
+  .layout { display: flex; align-items: center; justify-content: center; gap: 24px; flex-wrap: wrap; }
+
+  .diagram-wrap { position: relative; display: inline-block; margin: 4px auto; }
+  .pie {
+    width: 220px; height: 220px; border-radius: 50%;
+    /* percentages: 45 / 30 / 15 / 10 */
+    background: conic-gradient(
+      #ff0055   0turn     0.51turn,
+      #00ccff   0.51turn  0.65turn,
+      #cc66ff   0.65turn  0.658turn,
+      #ff9933   0.658turn 0.66turn,
+      #33ff66   0.66turn  1turn
+    );
+    box-shadow: 0 0 25px #fff, 0 0 50px #ff00cc;
+    animation: spin 18s linear infinite;
+    border: 5px solid #fff;
+    margin: 0 auto;
+  }
+  .pie-center {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    width: 88px; height: 88px; border-radius: 50%;
+    background: radial-gradient(#000,#220033);
+    border: 3px dashed #ffd700;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: bold; color: #ffd700; font-size: 13px;
+    animation: shine 2s infinite;
+  }
+
+  .legend { display: inline-block; text-align: left; }
+  .legend div { margin: 4px 0; font-size: 15px; }
+  .swatch {
+    display: inline-block; width: 18px; height: 18px;
+    vertical-align: middle; margin-right: 6px;
+    border: 2px solid #fff; border-radius: 4px;
+  }
+
+  .flames { font-size: 26px; animation: flame 0.4s infinite; display:inline-block; }
+  .bounce { display: inline-block; animation: bounce 1.2s infinite; }
+
+  .counter {
+    display: inline-block; background: #000; color: #0f0;
+    font-family: "Courier New", monospace; font-size: 18px;
+    padding: 3px 8px; border: 2px inset #0f0; letter-spacing: 4px;
+  }
+
+  a.button {
+    display: inline-block; margin: 8px 5px; padding: 7px 16px;
+    background: linear-gradient(#ffcc00,#ff6600);
+    color: #000; font-weight: bold; text-decoration: none;
+    border: 3px outset #fff; border-radius: 8px; font-size: 15px;
+  }
+  a.button:hover { background: linear-gradient(#ff00cc,#6600ff); color:#fff; }
+
+  .glitter { color:#ff66ff; animation: rainbow 2s infinite; }
+
+  footer { margin: 6px 0; font-size: 12px; color:#aaa; flex: 0 0 auto; }
+  hr.fancy { border:0; height:3px; background: linear-gradient(90deg,#ff0,#f0f,#0ff,#ff0); margin:8px 0; }
+
+  #cursorTrail { position: fixed; pointer-events:none; z-index:9999; font-size:20px; }
+</style>
+</head>
+<body>
+
+<div id="disco"></div>
+<div class="laser red"   style="left:15vw"></div>
+<div class="laser green" style="left:38vw"></div>
+<div class="laser blue"  style="left:62vw"></div>
+<div class="laser pink"  style="left:85vw"></div>
+
+<div class="corner tl">🌟</div>
+<div class="corner tr">💫</div>
+<div class="corner bl">🪩</div>
+<div class="corner br">🌟</div>
+
+<div id="musicbox">♫ NOW PLAYING: <b>ownership_anthem.mid</b>
+  <span class="eq"><span style="height:40%"></span><span style="height:80%"></span><span style="height:60%"></span><span style="height:100%"></span><span style="height:50%"></span></span>
+</div>
+
+<marquee behavior="scroll" direction="left" scrollamount="10" class="marquee">
+  ★彡 WELCOME TO THE OFFICIAL OWNERSHIP HEADQUARTERS 彡★ WE OWN ARBI KIERAN GREEN 100% CERTIFIED ★ SIGN THE GUESTBOOK ★ BEST VIEWED IN NETSCAPE NAVIGATOR ★ TURN UP YOUR SPEAKERS 🔊 ★
+</marquee>
+
+<div class="stage">
+  <h1>WE OWN ARBI KIERAN GREEN</h1>
+  <div class="subtitle"><span class="flames">🔥</span> Official Certified Ownership Portal <span class="flames">🔥</span></div>
+  <div class="blink">*** UPDATED DAILY — 100% REAL — NO REFUNDS ***</div>
+
+  <div class="container">
+    <h2 class="glitter">✦ OWNERSHIP BREAKDOWN ✦</h2>
+
+    <div class="layout">
+      <div class="diagram-wrap">
+        <div class="pie"></div>
+        <div class="pie-center">ARBI<br>KIERAN<br>GREEN</div>
+      </div>
+
+      <div class="legend">
+        <div><span class="swatch" style="background:#ff0055"></span> Henderyckx Family — <b>51%</b></div>
+        <div><span class="swatch" style="background:#00ccff"></span> Clément de Sède — <b>14%</b></div>
+        <div><span class="swatch" style="background:#cc66ff"></span> Ambre — <b>0.8%</b></div>
+        <div><span class="swatch" style="background:#ff9933"></span> Kieran — <b>0.2%</b></div>
+        <div><span class="swatch" style="background:#33ff66"></span> The Fan Club — <b>34%</b></div>
+        <div><span class="swatch" style="background:#000;border-color:#ff0"></span> Arbi Himself — <b style="color:#ff3333">EXACTLY 0%</b> ❌</div>
+        <div style="margin-top:8px">TOTAL: <span class="glitter">100%</span> 💯</div>
+      </div>
+    </div>
+
+    <hr class="fancy">
+
+    <p>Visitor number: <span class="counter" id="hitcounter">00013337</span></p>
+
+    <div>
+      <a href="#" class="button" onclick="alert('Ownership is FOREVER. No takebacks. 📜');return false;">📜 View Deed</a>
+      <a href="#" class="button" onclick="signGuestbook();return false;">✍️ Sign Guestbook</a>
+      <a href="#" class="button" onclick="celebrate();return false;">🎉 CELEBRATE</a>
+    </div>
+  </div>
+</div>
+
+<marquee behavior="scroll" direction="right" scrollamount="12" class="marquee" style="flex:0 0 auto">
+  🚧 UNDER CONSTRUCTION 🚧 © 2008 ARBI KIERAN GREEN OWNERSHIP CONSORTIUM LLC — ALL RIGHTS RESERVED (AGGRESSIVELY) 🚧 0 COOKIES 1000% VIBES 🚧 ARBI OWNS EXACTLY 0% ❌ 🚧 ADD TO FAVORITES! ⭐ 🚧
+</marquee>
+
+<div id="cursorTrail">✨</div>
+
+<script>
+  // hit counter tick
+  let hits = 13337;
+  setInterval(function(){
+    hits += Math.floor(Math.random()*3);
+    document.getElementById('hitcounter').textContent = String(hits).padStart(8,'0');
+  }, 2500);
+
+  // sparkle cursor trail
+  document.addEventListener('mousemove', function(e){
+    const s = document.createElement('div');
+    s.textContent = ['✨','⭐','💫','🌟'][Math.floor(Math.random()*4)];
+    s.style.position='fixed';
+    s.style.left = e.clientX + 'px';
+    s.style.top  = e.clientY + 'px';
+    s.style.pointerEvents='none';
+    s.style.zIndex=9999;
+    s.style.fontSize=(10+Math.random()*14)+'px';
+    s.style.transition='all 0.8s ease-out';
+    document.body.appendChild(s);
+    requestAnimationFrame(()=>{
+      s.style.transform='translateY(-40px) scale(0)';
+      s.style.opacity='0';
+    });
+    setTimeout(()=>s.remove(), 800);
+  });
+
+  function signGuestbook(){
+    const name = prompt("Sign the official guestbook! Enter your name:");
+    if(name) alert("Thank you, "+name+"! You are now a HONORARY co-owner of Arbi Kieran Green. 🏆");
+  }
+
+  function celebrate(){
+    const EMO = ['🎉','🎊','⭐','💥','🔥','💯','🏆','🪩','✨'];
+    const frag = document.createDocumentFragment();
+    const nodes = [];
+    const fall = window.innerHeight + 120;
+    for(let i=0;i<120;i++){
+      const c = document.createElement('div');
+      c.textContent = EMO[Math.floor(Math.random()*9)];
+      c.style.cssText =
+        'position:fixed;top:-40px;left:'+(Math.random()*100)+'vw;'+
+        'font-size:'+(16+Math.random()*24)+'px;z-index:9998;'+
+        'will-change:transform;'+
+        'transition:transform '+(2+Math.random()*2)+'s linear;';
+      nodes.push(c);
+      frag.appendChild(c);
+    }
+    document.body.appendChild(frag);
+    // one rAF, batch all transforms (composited — no per-frame reflow)
+    requestAnimationFrame(function(){
+      for(const c of nodes){
+        c.style.transform='translateY('+fall+'px) rotate('+(Math.random()*720-360)+'deg)';
+      }
+    });
+    setTimeout(function(){ for(const c of nodes) c.remove(); }, 4200);
+  }
+
+  // drifting background emojis, spawned forever
+  const DRIFT = ['🪩','⭐','💎','👑','🏆','💫','🌈','🦄','💰'];
+  setInterval(function(){
+    const d = document.createElement('div');
+    d.className = 'drifter';
+    d.textContent = DRIFT[Math.floor(Math.random()*DRIFT.length)];
+    d.style.left = Math.random()*100+'vw';
+    d.style.fontSize = (18+Math.random()*30)+'px';
+    d.style.animationDuration = (6+Math.random()*6)+'s';
+    d.style.opacity = 0.5+Math.random()*0.5;
+    document.body.appendChild(d);
+    setTimeout(()=>d.remove(), 12000);
+  }, 500);
+
+  // click anywhere = firework burst
+  document.addEventListener('click', function(e){
+    const EMO = ['✨','💥','⭐','🎆','💫'];
+    for(let i=0;i<18;i++){
+      const p = document.createElement('div');
+      p.textContent = EMO[Math.floor(Math.random()*EMO.length)];
+      p.style.position='fixed';
+      p.style.left = e.clientX+'px';
+      p.style.top = e.clientY+'px';
+      p.style.zIndex=9999;
+      p.style.pointerEvents='none';
+      p.style.fontSize=(12+Math.random()*14)+'px';
+      p.style.transition='all 0.9s ease-out';
+      document.body.appendChild(p);
+      const ang = (i/18)*Math.PI*2, dist = 60+Math.random()*70;
+      requestAnimationFrame(()=>{
+        p.style.transform='translate('+Math.cos(ang)*dist+'px,'+Math.sin(ang)*dist+'px) scale(0)';
+        p.style.opacity='0';
+      });
+      setTimeout(()=>p.remove(), 900);
+    }
+  });
+
+  // auto-confetti on load (after lasers fire at 2s)
+  window.addEventListener('load', function(){
+    setTimeout(celebrate, 2100);
+  });
+</script>
+</body>
+</html>
