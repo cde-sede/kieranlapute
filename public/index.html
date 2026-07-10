@@ -221,13 +221,16 @@
   .diagram-wrap { position: relative; display: inline-block; margin: 4px auto; }
   .pie {
     width: 220px; height: 220px; border-radius: 50%;
-    /* percentages: 45 / 30 / 15 / 10 */
+    /* official deed ROBHP/KG-001 — 1000 parts */
     background: conic-gradient(
-      #ff0055   0turn     0.51turn,
-      #00ccff   0.51turn  0.65turn,
-      #cc66ff   0.65turn  0.658turn,
-      #ff9933   0.658turn 0.66turn,
-      #33ff66   0.66turn  1turn
+      #ff0055   0turn     0.510turn,  /* Henderyckx 51.0% */
+      #e0e0e0   0.510turn 0.760turn,  /* Blanc      25.0% */
+      #00ccff   0.760turn 0.840turn,  /* De Sede     8.0% */
+      #ffcc00   0.840turn 0.910turn,  /* Missonnier  7.0% */
+      #33ff66   0.910turn 0.950turn,  /* Boutet      4.0% */
+      #ff9933   0.950turn 0.990turn,  /* Garcia      4.0% */
+      #cc66ff   0.990turn 0.998turn,  /* La dame     0.8% */
+      #66ffcc   0.998turn 1turn       /* Green       0.2% */
     );
     box-shadow: 0 0 25px #fff, 0 0 50px #ff00cc;
     animation: spin 18s linear infinite;
@@ -246,7 +249,7 @@
   }
 
   .legend { display: inline-block; text-align: left; }
-  .legend div { margin: 4px 0; font-size: 15px; }
+  .legend div { margin: 3px 0; font-size: 13px; }
   .swatch {
     display: inline-block; width: 18px; height: 18px;
     vertical-align: middle; margin-right: 6px;
@@ -310,17 +313,20 @@
     <div class="layout">
       <div class="diagram-wrap">
         <div class="pie"></div>
-        <div class="pie-center">ARBI<br>KIERAN<br>GREEN</div>
+        <div class="pie-center">KIERAN<br>GREEN</div>
       </div>
 
       <div class="legend">
-        <div><span class="swatch" style="background:#ff0055"></span> Henderyckx Family — <b>51%</b></div>
-        <div><span class="swatch" style="background:#00ccff"></span> Clément de Sède — <b>14%</b></div>
-        <div><span class="swatch" style="background:#cc66ff"></span> Ambre — <b>0.8%</b></div>
-        <div><span class="swatch" style="background:#ff9933"></span> Kieran — <b>0.2%</b></div>
-        <div><span class="swatch" style="background:#33ff66"></span> The Fan Club — <b>34%</b></div>
-        <div><span class="swatch" style="background:#000;border-color:#ff0"></span> Arbi Himself — <b style="color:#ff3333">EXACTLY 0%</b> ❌</div>
-        <div style="margin-top:8px">TOTAL: <span class="glitter">100%</span> 💯</div>
+        <div><span class="swatch" style="background:#ff0055"></span> Henderyckx — <b>51.0%</b> <small>(510)</small></div>
+        <div><span class="swatch" style="background:#e0e0e0"></span> Blanc — <b>25.0%</b> <small>(250)</small></div>
+        <div><span class="swatch" style="background:#00ccff"></span> De Sède — <b>8.0%</b> <small>(80)</small></div>
+        <div><span class="swatch" style="background:#ffcc00"></span> Missonnier — <b>7.0%</b> <small>(70)</small></div>
+        <div><span class="swatch" style="background:#33ff66"></span> Boutet — <b>4.0%</b> <small>(40)</small></div>
+        <div><span class="swatch" style="background:#ff9933"></span> Garcia — <b>4.0%</b> <small>(40)</small></div>
+        <div><span class="swatch" style="background:#cc66ff"></span> La dame — <b>0.8%</b> <small>(8)</small></div>
+        <div><span class="swatch" style="background:#66ffcc"></span> Green — <b>0.2%</b> <small>(2)</small></div>
+        <div><span class="swatch" style="background:#000;border-color:#ff0"></span> Arbi — <b style="color:#ff3333">EXACTLY 0%</b> ❌</div>
+        <div style="margin-top:6px">TOTAL: <span class="glitter">100%</span> · 1000 parts 💯</div>
       </div>
     </div>
 
@@ -329,7 +335,7 @@
     <p>Visitor number: <span class="counter" id="hitcounter">00013337</span></p>
 
     <div>
-      <a href="#" class="button" onclick="alert('Ownership is FOREVER. No takebacks. 📜');return false;">📜 View Deed</a>
+      <a href="acte_possession_kieranS1.pdf" class="button" target="_blank">📜 View Deed</a>
       <a href="#" class="button" onclick="signGuestbook();return false;">✍️ Sign Guestbook</a>
       <a href="#" class="button" onclick="celebrate();return false;">🎉 CELEBRATE</a>
     </div>
